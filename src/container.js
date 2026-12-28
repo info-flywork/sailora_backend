@@ -1,3 +1,6 @@
 const {createVoyageRepository} = require('./modules/voyage/repository');
+const {createMysqlVoyageRepository} = require('./modules/voyage/mysql_repository');
 const {createVoyageService} = require('./modules/voyage/service');
-module.exports = db => ({voyage:createVoyageService(createVoyageRepository(db))});
+// A MySQL pool has query(); the local SQLite database does not.
+module.exports = db => ({voyage:createVoyageService(
+  db.query ? createMysqlVoyageRepository(db) : createVoyageRepository(db))});

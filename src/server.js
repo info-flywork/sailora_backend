@@ -1,5 +1,14 @@
-const {DatabaseSync} = require('node:sqlite');
-const app = require('./app')(new DatabaseSync(process.env.DB_FILE || 'sailor.sqlite'));
-const server = app.listen(Number(process.env.PORT || 3100),'127.0.0.1',()=>{
-  console.log('Sailor API hazır',server.address().port);
+const {readEnv} = require('./config/env');
+const {openDb} = require('./config/db');
+
+async function start() {
+  const env = readEnv();
+  const app = require('./app')(await openDb(env));
+  const server = app.listen(env.PORT,env.HOST,()=>{
+    console.log('Sailor API hazır',server.address().port);
+  });
+}
+start().catch(error=>{
+  console.error(error.message);
+  process.exit(1);
 });
