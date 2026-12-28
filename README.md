@@ -14,6 +14,18 @@ npm start
 
 Testler: `npm test`.
 
+## Canlıya alma
+
+Sunucuda, proje klasöründe `.env` hazırken:
+
+```sh
+npm ci --omit=dev
+npm run migrate
+pm2 startOrReload ecosystem.config.js --update-env && pm2 save
+```
+
+`npm run migrate` tabloyu kurar ve veritabanı girişinin çalışıp çalışmadığını gösterir. Güncellemede önce `git pull --ff-only` çalıştırılır.
+
 ## Ayarlar
 
 `.env` repoya girmez, örneği `.env.example` girer. Ayarlar `src/config/env.js` içinde açılışta doğrulanır, hatalı değerde sunucu başlamaz. `DB_HOST` doluysa kayıtlar MySQL'e, boşsa yerel SQLite dosyasına yazılır. `voyages` tablosu ilk açılışta oluşur.

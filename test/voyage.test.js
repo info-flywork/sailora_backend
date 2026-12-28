@@ -66,3 +66,14 @@ test('version 2 replaces an older flat save and keeps new progress fields',async
   assert.equal((await call('a',big)).status,200);
   assert.deepEqual((await (await call('a')).json()).data,big);
 });
+test('a long game with many collected crates is still saved',async t=>{
+  const call = await start(t);
+  const save={
+    version:2,revision:9,
+    voyage:{heading:45,x:1.5,z:840,time:90,speed:0,sail:75,anchored:true,target:'mercan'},
+    progress:{gold:1,cargo:{},upgrades:{},lighthouse:0,jobsDone:2,
+      salvaged:Array.from({length:3000},(_,i)=>`${i}:-12:5`)}
+  };
+  assert.equal((await call('a',save)).status,200);
+  assert.equal((await (await call('a')).json()).data.progress.salvaged.length,3000);
+});
