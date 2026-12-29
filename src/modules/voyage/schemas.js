@@ -26,7 +26,7 @@ const progress = z.looseObject({
   gold: z.int().nonnegative(),
   provisions: z.int().nonnegative().optional(),
   salvaged: z.array(z.string().regex(/^\d{1,16}:-?\d{1,9}:-?\d{1,9}$/)).optional(),
-  bait: z.int().min(0).max(8).optional(),
+  bait: z.int().min(0).max(40).optional(),
   cargo: z.record(id, z.int().min(1)),
   // Older apps know only the raft and send no boat.
   boat: z.enum(Object.keys(room)).optional(),

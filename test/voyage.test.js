@@ -44,7 +44,7 @@ test('version 2 replaces an older flat save and keeps new progress fields',async
     progress({stories:{mercan:-1}}),
     progress({built:['kule!']}),
     progress({bait:-1}),
-    progress({bait:9}),
+    progress({bait:41}),
     progress({cargo:{goldenCoral:11}}),
     progress({cargo:{goldenCoral:6,seaBass:5}}),
     progress({cargo:{goldenCoral:0}}),
